@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitBulls — Build Strength Without Limits</title>
+<meta name="description" content="FitBulls by Premier Rubbers — Manufacturer, Wholesaler & Exporter of dumbbells, weight plates, gym racks and commercial fitness equipment since 1975. Based in Meerut, India.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Montserrat:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="sp"></div>
+<button id="btt" aria-label="Back to top">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"><div class="toast-h"><span class="toast-ic" id="tic"></span><span class="toast-t" id="tt"></span></div><div class="toast-s" id="ts"></div></div>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <div class="logo" onclick="gp('home')" style="cursor:pointer;display:flex;align-items:center;gap:.65rem">
+    <img src="data:image/webp;base64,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" alt="FitBulls by Premier Rubbers" style="width:42px;height:42px;object-fit:contain;flex-shrink:0">
+    <span style="font-family:var(--fh);font-size:1.35rem;font-weight:900;letter-spacing:.5px;color:var(--white);line-height:1.1">FIT<span style="color:var(--red)">BULLS</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="gp('home')" id="nl-home" class="act">Home</a></li>
+    <li><a href="#" onclick="gp('products')" id="nl-products">Shop</a></li>
+    <li><a href="#" onclick="gp('about')" id="nl-about">About</a></li>
+    <li><a href="#" onclick="gp('contact')" id="nl-contact">Contact</a></li>
+  </ul>
+  <div class="nav-acts">
+    <button class="nib" onclick="st('🔍','Search','Search coming soon!')">🔍</button>
+    <button class="nib" onclick="st('♥','Wishlist','Wishlist coming soon!')">♥</button>
+    <button class="nib" onclick="st('🛒','Cart','2 items — ₹9,499')">🛒<span class="cdot"></span></button>
+    <button class="hbg" id="hbg" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<nav class="mob-menu" id="mobMenu">
+  <a href="#" onclick="gp('home')">Home</a>
+  <a href="#" onclick="gp('products')">Shop</a>
+  <a href="#" onclick="gp('about')">About</a>
+  <a href="#" onclick="gp('contact')">Contact</a>
+</nav>
+
+<!-- ═══ HOME ═══ -->
+<div id="pg-home" class="pg act">
+<section id="hero" aria-label="Hero">
+  <div class="h-bg" id="hbg2"></div>
+  <div class="h-ov1" aria-hidden="true"></div>
+  <div class="h-ov2" aria-hidden="true"></div>
+
+  <div class="h-accent" aria-hidden="true"></div>
+  <div class="h-content">
+    <div class="h-eye"><span class="h-ep" aria-hidden="true"></span>Manufacturer & Exporter — Est. 1975 · Meerut, India</div>
+    <h1 class="h-title">BUILD<br><span class="hl2">STRENGTH</span><br>WITHOUT<br>LIMITS</h1>
+    <p class="h-sub">Premium gym equipment manufactured by Premier Rubbers, Meerut — India's leading manufacturer of dumbbells, weight plates, barbells, racks and commercial gym equipment since 1975.</p>
+    <div class="h-ctas">
+      <button class="btn-r" onclick="gp('products')">Shop Equipment →</button>
+      <button class="btn-g" onclick="document.getElementById('cats').scrollIntoView({behavior:'smooth'})">Explore Collections</button>
+    </div>
+    <div class="h-trust">
+      <div><div class="t-num">1975</div><div class="t-lbl">Est. Since</div></div>
+      <div class="t-div" aria-hidden="true"></div>
+      <div><div class="t-num"><span class="counter" data-t="500">0</span>+</div><div class="t-lbl">Products</div></div>
+      <div class="t-div" aria-hidden="true"></div>
+      <div><div class="t-num">4</div><div class="t-lbl">Mfg. Units</div></div>
+      <div class="t-div" aria-hidden="true"></div>
+      <div><div class="t-num">PAN</div><div class="t-lbl">India Export</div></div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><div class="sw"></div></div>
+</section>
+
+<section class="sec" id="cats" aria-labelledby="cat-h">
+  <div class="stag">Shop by Category</div>
+  <h2 class="sh rv" id="cat-h">Choose Equipment That<br><span class="hl">Powers Your Performance</span></h2>
+  <div class="cat-grid">
+    <div class="cat-card rv d1" onclick="gp('products')" tabindex="0" role="button" aria-label="Dumbbells">
+      <div class="cat-img" style="background-image:url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80&fit=crop&sat=-100&con=30')"></div>
+      <div class="cat-ov"></div>
+      <div class="cat-body"><div class="cat-ico" aria-hidden="true">💪</div><div class="cat-name">Dumbbells</div><div class="cat-cnt">Bouncer · Hex · Vinyl · Chrome · Arc</div><div class="cat-arr">Shop Now →</div></div>
+    </div>
+    <div class="cat-card rv d2" onclick="gp('products')" tabindex="0" role="button" aria-label="Weight Plates">
+      <div class="cat-img" style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&q=80&fit=crop&sat=-100&con=30')"></div>
+      <div class="cat-ov"></div>
+      <div class="cat-body"><div class="cat-ico" aria-hidden="true">⚖️</div><div class="cat-name">Weight Plates</div><div class="cat-cnt">Bumper · 7 Hole · Fan · Arc · Captain America</div><div class="cat-arr">Shop Now →</div></div>
+    </div>
+    <div class="cat-card rv d3" onclick="gp('products')" tabindex="0" role="button" aria-label="Gym Machines">
+      <div class="cat-img" style="background-image:url('https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=600&q=80&fit=crop&sat=-100&con=30')"></div>
+      <div class="cat-ov"></div>
+      <div class="cat-body"><div class="cat-ico" aria-hidden="true">🏗️</div><div class="cat-name">Rigs & Racks</div><div class="cat-cnt">Phantom · TE · FLD · Rogue Series</div><div class="cat-arr">Shop Now →</div></div>
+    </div>
+    <div class="cat-card rv d4" onclick="gp('products')" tabindex="0" role="button" aria-label="Cardio">
+      <div class="cat-img" style="background-image:url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&q=80&fit=crop&sat=-100&con=30')"></div>
+      <div class="cat-ov"></div>
+      <div class="cat-body"><div class="cat-ico" aria-hidden="true">🏃</div><div class="cat-name">Cardio</div><div class="cat-cnt">Commercial Treadmill · Spin Bikes · Elliptical</div><div class="cat-arr">Shop Now →</div></div>
+    </div>
+    <div class="cat-card rv d4" onclick="gp('products')" tabindex="0" role="button" aria-label="Plate Loaded Series">
+      <div class="cat-img" style="background-image:url('https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=600&q=80&fit=crop&sat=-100&con=30')"></div>
+      <div class="cat-ov"></div>
+      <div class="cat-body"><div class="cat-ico" aria-hidden="true">🔩</div><div class="cat-name">Plate Loaded</div><div class="cat-cnt">Pull Down · Incline Row · Low Row · Rear Kick</div><div class="cat-arr">Shop Now →</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="sec" aria-labelledby="why-h">
+  <div class="stag">Our Promise</div>
+  <h2 class="sh rv" id="why-h">Why Thousands of Athletes<br><span class="hl">Trust FitBulls</span></h2>
+  <div class="why-grid">
+    <div class="why-card rv d1"><div class="why-ico" aria-hidden="true">⚡</div><div class="why-t">Military-Grade Construction</div><p class="why-d">Every product is stress-tested beyond industry standards. Our steel is sourced from the same mills that supply professional sports franchises worldwide.</p></div>
+    <div class="why-card rv d2"><div class="why-ico" aria-hidden="true">🛡️</div><div class="why-t">Lifetime Structural Warranty</div><p class="why-d">We stand behind every weld, every bolt, every knurl. If it fails under normal use, we replace it — no questions asked, no paperwork required.</p></div>
+    <div class="why-card rv d3"><div class="why-ico" aria-hidden="true">🚀</div><div class="why-t">Pan-India Delivery</div><p class="why-d">Reliable dispatch from our Meerut facility to gyms and homes across India. Bulk and wholesale orders get priority logistics handling.</p></div>
+    <div class="why-card rv d4"><div class="why-ico" aria-hidden="true">🔄</div><div class="why-t">Risk-Free 30-Day Returns</div><p class="why-d">Try your gear for a full month. If it's not the right fit, we send a prepaid label and refund you completely — no fine print, no restocking fees.</p></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="best-h">
+  <div class="stag">Most Popular</div>
+  <h2 class="sh rv" id="best-h">Best Sellers</h2>
+  <div class="prod-grid">
+    <div class="pc rv d1" onclick="gpd(1)" tabindex="0"><div class="pi"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&q=80&fit=crop&sat=-100&con=30" alt="FitBulls Bouncer Dumbbell" loading="lazy"><div class="pb"><span class="pbg pbg-h">🔥 Bestseller</span></div><div class="pa"><button class="pa-btn" onclick="event.stopPropagation();ac('FitBulls Bouncer Dumbbell')">+ Add to Cart</button><button class="pa-w" onclick="event.stopPropagation();wl('FitBulls Bouncer Dumbbell')">♥ Wishlist</button></div></div><div class="pinfo"><div class="pname">FitBulls Bouncer Dumbbell</div><div class="pstars"><span class="st">★★★★★</span><span class="sc">(847)</span></div><div class="ppr"><span class="pcur">₹1,499</span></div></div></div>
+    <div class="pc rv d2" onclick="gpd(2)" tabindex="0"><div class="pi"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500&q=80&fit=crop&sat=-100&con=30" alt="7 Hole Weight Lifting Plate" loading="lazy"><div class="pb"><span class="pbg pbg-n">✨ New</span></div><div class="pa"><button class="pa-btn" onclick="event.stopPropagation();ac('7 Hole Weight Lifting Plate')">+ Add to Cart</button><button class="pa-w" onclick="event.stopPropagation();wl('7 Hole Weight Lifting Plate')">♥ Wishlist</button></div></div><div class="pinfo"><div class="pname">7 Hole Weight Lifting Plate</div><div class="pstars"><span class="st">★★★★★</span><span class="sc">(1,204)</span></div><div class="ppr"><span class="pcur">₹85/kg</span></div></div></div>
+    <div class="pc rv d3" onclick="gpd(3)" tabindex="0"><div class="pi"><img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=500&q=80&fit=crop&sat=-100&con=30" alt="Rogue Series Power Rack" loading="lazy"><div class="pb"><span class="pbg pbg-h">🔥 Bestseller</span></div><div class="pa"><button class="pa-btn" onclick="event.stopPropagation();ac('Rogue Series Power Rack')">+ Add to Cart</button><button class="pa-w" onclick="event.stopPropagation();wl('Rogue Series Power Rack')">♥ Wishlist</button></div></div><div class="pinfo"><div class="pname">Rogue Series Power Rack</div><div class="pstars"><span class="st">★★★★★</span><span class="sc">(563)</span></div><div class="ppr"><span class="pcur">₹38,500</span></div></div></div>
+    <div class="pc rv d4" onclick="gpd(4)" tabindex="0"><div class="pi"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=500&q=80&fit=crop&sat=-100&con=30" alt="FitBulls Hexagon Rubber Dumbbell" loading="lazy"><div class="pb"><span class="pbg pbg-s">Sale</span></div><div class="pa"><button class="pa-btn" onclick="event.stopPropagation();ac('FitBulls Hexagon Rubber Dumbbell')">+ Add to Cart</button><button class="pa-w" onclick="event.stopPropagation();wl('FitBulls Hexagon Rubber Dumbbell')">♥ Wishlist</button></div></div><div class="pinfo"><div class="pname">Hexagon Rubber Dumbbell</div><div class="pstars"><span class="st">★★★★☆</span><span class="sc">(329)</span></div><div class="ppr"><span class="pcur">₹110/kg</span></div></div></div>
+  </div>
+  <div style="text-align:center;margin-top:2.75rem"><button class="btn-r" onclick="gp('products')">View All Products →</button></div>
+</section>
+
+<section id="test" class="sec" aria-labelledby="test-h">
+  <div class="stag">Social Proof</div>
+  <h2 class="sh rv" id="test-h">Real Athletes,<br><span class="hl">Real Results</span></h2>
+  <div class="t-track-w"><div class="t-track" id="ttrack">
+    <div class="tc">
+      <div class="tc-left">
+        <div class="tc-stars">★★★★★ <span class="ver">✓ Verified Buyer</span></div>
+        <p class="tc-txt">"We outfitted our entire gym with FitBulls Rogue Series racks and Bouncer Dumbbells. Build quality is commercial-grade — zero issues after a year of heavy daily use across 40+ members. Premier Rubbers is now our only supplier."</p>
+        <div class="tc-auth"><div class="av">RK</div><div><div class="an">Rajesh Kumar</div><div class="ar">Gym Owner · Delhi NCR</div></div></div>
+      </div>
+      <div class="tc-right"><div class="tc-rating-big">4.9</div><div class="tc-rating-stars">★★★★★</div><div class="tc-rating-label">Out of 5</div></div>
+    </div>
+    <div class="tc">
+      <div class="tc-left">
+        <div class="tc-stars">★★★★★ <span class="ver">✓ Verified Buyer</span></div>
+        <p class="tc-txt">"Set up a complete home gym with FitBulls weight plates and a power rack. The powder coating is flawless and the welds are immaculate. Ordered directly from their Meerut facility — fast turnaround and great pricing."</p>
+        <div class="tc-auth"><div class="av">SP</div><div><div class="an">Sandeep Patil</div><div class="ar">Fitness Enthusiast · Pune</div></div></div>
+      </div>
+      <div class="tc-right"><div class="tc-rating-big">5.0</div><div class="tc-rating-stars">★★★★★</div><div class="tc-rating-label">Out of 5</div></div>
+    </div>
+    <div class="tc">
+      <div class="tc-left">
+        <div class="tc-stars">★★★★★ <span class="ver">✓ Verified Buyer</span></div>
+        <p class="tc-txt">"As a distributor, I've worked with several manufacturers. Premier Rubbers stands out for consistent quality control and reliable bulk order fulfillment. Their FitBulls dumbbell range moves fast with our retail clients."</p>
+        <div class="tc-auth"><div class="av">VS</div><div><div class="an">Vikram Singh</div><div class="ar">Sports Goods Distributor · Ludhiana</div></div></div>
+      </div>
+      <div class="tc-right"><div class="tc-rating-big">4.9</div><div class="tc-rating-stars">★★★★★</div><div class="tc-rating-label">Out of 5</div></div>
+    </div>
+    <div class="tc">
+      <div class="tc-left">
+        <div class="tc-stars">★★★★★ <span class="ver">✓ Verified Buyer</span></div>
+        <p class="tc-txt">"The Hexagon Rubber Dumbbells are a hit with my clients — no rolling, no floor damage, and the grip stays solid even with sweaty hands. Ordered a full rack-mounted set and couldn't be happier with the finish quality."</p>
+        <div class="tc-auth"><div class="av">PA</div><div><div class="an">Priya Agarwal</div><div class="ar">Certified Personal Trainer · Mumbai</div></div></div>
+      </div>
+      <div class="tc-right"><div class="tc-rating-big">5.0</div><div class="tc-rating-stars">★★★★★</div><div class="tc-rating-label">Out of 5</div></div>
+    </div>
+  </div></div>
+  <div class="c-ctrl"><button class="cb" onclick="moveC(-1)" aria-label="Previous">←</button><div class="cdots" id="cdots"><div class="cdot2 act" onclick="goC(0)"></div><div class="cdot2" onclick="goC(1)"></div><div class="cdot2" onclick="goC(2)"></div><div class="cdot2" onclick="goC(3)"></div></div><button class="cb" onclick="moveC(1)" aria-label="Next">→</button></div>
+</section>
+
+<section id="bundle" class="sec" aria-labelledby="bund-h">
+  <div class="stag">Configurator</div>
+  <h2 class="sh rv" id="bund-h">Design Your<br><span class="hl">Dream Home Gym</span></h2>
+  <p class="ssub rv">Select equipment that fits your goals. Bundles of 3+ items unlock a 12% discount automatically.</p>
+  <div class="b-lay">
+    <div class="b-items">
+      <div class="b-item sel" id="bi-rack" onclick="tbi('rack',38500,'Rogue Series Power Rack')"><div class="b-chk"></div><div class="b-em">🏗️</div><div class="b-inf"><div class="b-nm">Rogue Series Power Rack</div><div class="b-ds">Commercial-grade, max user weight 180 kg</div></div><div class="b-pr">₹38,500</div></div>
+      <div class="b-item sel" id="bi-bar" onclick="tbi('bar',4200,'Weight Lifting Rod')"><div class="b-chk"></div><div class="b-em">🏋️</div><div class="b-inf"><div class="b-nm">Weight Lifting Rod (5ft)</div><div class="b-ds">Solid steel, knurled grip, Olympic compatible</div></div><div class="b-pr">₹4,200</div></div>
+      <div class="b-item" id="bi-plates" onclick="tbi('plates',8500,'7 Hole Weight Plate Set')"><div class="b-chk"></div><div class="b-em">⚖️</div><div class="b-inf"><div class="b-nm">7 Hole Weight Plate Set (100 kg)</div><div class="b-ds">Rubber coated, ₹85/kg — calibrated set</div></div><div class="b-pr">₹8,500</div></div>
+      <div class="b-item" id="bi-dumbs" onclick="tbi('dumbs',6000,'FitBulls Bouncer Dumbbell Pair')"><div class="b-chk"></div><div class="b-em">💪</div><div class="b-inf"><div class="b-nm">FitBulls Bouncer Dumbbell Pair</div><div class="b-ds">Vinyl coated, anti-slip grip, 2×10kg pair</div></div><div class="b-pr">₹6,000</div></div>
+      <div class="b-item" id="bi-bench" onclick="tbi('bench',7800,'Flat/Incline Bench')"><div class="b-chk"></div><div class="b-em">🪑</div><div class="b-inf"><div class="b-nm">Flat / Incline Bench</div><div class="b-ds">Heavy-duty steel frame, multi-position adjustable</div></div><div class="b-pr">₹7,800</div></div>
+      <div class="b-item" id="bi-mat" onclick="tbi('mat',1800,'Rubber Gym Flooring')"><div class="b-chk"></div><div class="b-em">📐</div><div class="b-inf"><div class="b-nm">Rubber Gym Flooring (per tile)</div><div class="b-ds">4×6 ft, noise-absorbing, anti-slip surface</div></div><div class="b-pr">₹1,800</div></div>
+    </div>
+    <div class="b-sum" aria-live="polite">
+      <div class="b-sum-t">🏠 Your Home Gym</div>
+      <div id="blines"></div>
+      <div class="b-disc" id="bdiscrow" style="display:none"><span style="color:var(--green);font-weight:600">🎉 Bundle Discount (12%)</span><span id="bdiscval" style="color:var(--green);font-weight:700"></span></div>
+      <div class="b-tot"><span class="b-tot-l">Total</span><span class="b-tot-v" id="btotval">₹0</span></div>
+      <div id="btip" style="font-size:.76rem;color:var(--muted);margin-top:.65rem;text-align:center"></div>
+      <button class="btn-r" style="width:100%;justify-content:center;margin-top:1.4rem" onclick="abundle()">Add Bundle to Cart →</button>
+    </div>
+  </div>
+</section>
+
+<section id="loyalty" aria-labelledby="loy-h">
+  <div class="loy-badge rv" aria-hidden="true">🐂</div>
+  <div class="stag" style="justify-content:center">Membership</div>
+  <h2 class="loy-title rv" id="loy-h">Join the<br><span class="loy-gld">FitBulls Pack</span></h2>
+  <p class="loy-sub rv">Earn points with every purchase. Unlock exclusive discounts, early access to new drops, and members-only releases.</p>
+  <div class="loy-tiers rv">
+    <div class="loy-tc"><div class="lt-em">⚪</div><div class="lt-nm">Recruit</div><div class="lt-sp">₹0 – ₹25,000</div><div class="lt-pk">5% back in points</div></div>
+    <div class="loy-tc"><div class="lt-em">🟤</div><div class="lt-nm">Fighter</div><div class="lt-sp">₹25,000 – ₹75,000</div><div class="lt-pk">8% back + early access</div></div>
+    <div class="loy-tc"><div class="lt-em">⚫</div><div class="lt-nm">Warrior</div><div class="lt-sp">₹75,000 – ₹2,00,000</div><div class="lt-pk">12% back + free shipping</div></div>
+    <div class="loy-tc"><div class="lt-em">🐂</div><div class="lt-nm">Bull</div><div class="lt-sp">₹2,00,000+</div><div class="lt-pk">15% back + VIP drops</div></div>
+  </div>
+  <div style="text-align:center"><button class="btn-r" style="font-size:.95rem;padding:1.05rem 2.4rem" onclick="st('🐂','Joined!','Welcome to the FitBulls Pack. Let the gains begin.')">Join Free — Start Earning</button></div>
+</section>
+
+<section id="nl" aria-labelledby="nl-h">
+  <div class="nl-in">
+    <div>
+      <div class="stag">Stay in the Loop</div>
+      <h2 class="sh" id="nl-h">Join the Herd.<br>Train Smarter.</h2>
+      <p style="color:var(--muted);font-size:.95rem;max-width:380px;line-height:1.72;margin-top:.5rem">Exclusive deals, early product drops, and programming tips. No spam — just gains.</p>
+    </div>
+    <form class="nl-form" onsubmit="hnl(event)">
+      <input class="nl-inp" type="text" placeholder="Your name" aria-label="Name">
+      <input class="nl-inp" type="email" placeholder="your@email.com" required aria-label="Email">
+      <button class="btn-r" type="submit" style="justify-content:center;padding:1rem">Subscribe — It's Free</button>
+      <div class="nl-disc">No spam, ever. Unsubscribe anytime. 10,000+ athletes already subscribed.</div>
+    </form>
+  </div>
+</section>
+
+<section id="ig" aria-labelledby="ig-h">
+  <div class="stag">@FitBulls</div>
+  <h2 class="sh rv" id="ig-h">Tag Us &amp; Get Featured</h2>
+  <div class="ig-grid">
+    <div class="ig-c"><img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=300&q=80&fit=crop&sat=-100&con=30" alt="Athlete training" loading="lazy"><div class="ig-ov" aria-hidden="true">♥ 2.4k</div></div>
+    <div class="ig-c"><img src="https://images.unsplash.com/photo-1581009137042-c552e485697a?w=300&q=80&fit=crop&sat=-100&con=30" alt="Heavy deadlift" loading="lazy"><div class="ig-ov" aria-hidden="true">♥ 3.1k</div></div>
+    <div class="ig-c"><img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=300&q=80&fit=crop&sat=-100&con=30" alt="Home gym setup" loading="lazy"><div class="ig-ov" aria-hidden="true">♥ 1.9k</div></div>
+    <div class="ig-c"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=300&q=80&fit=crop&sat=-100&con=30" alt="Squat session" loading="lazy"><div class="ig-ov" aria-hidden="true">♥ 4.2k</div></div>
+    <div class="ig-c"><img src="https://images.unsplash.com/photo-1590487988256-9ed24133863e?w=300&q=80&fit=crop&sat=-100&con=30" alt="Dumbbell curl" loading="lazy"><div class="ig-ov" aria-hidden="true">♥ 2.7k</div></div>
+    <div class="ig-c"><img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=300&q=80&fit=crop&sat=-100&con=30" alt="Bench press" loading="lazy"><div class="ig-ov" aria-hidden="true">♥ 5.6k</div></div>
+  </div>
+  <p class="ig-hnd">Follow us at <a href="#" aria-label="FitBulls Instagram">@fitbulls</a> — use #FitBullsStrong to get featured</p>
+</section>
+</div><!-- /home -->
+<!-- ═══ PRODUCTS ═══ -->
+<div id="pg-products" class="pg">
+<div class="pph"><div class="pph-in"><div class="stag">All Equipment</div><h1 class="sh">The Full Arsenal</h1><p style="color:var(--muted);font-size:.95rem;margin-top:.45rem">500+ products built for athletes who demand the best.</p></div></div>
+<div class="p-lay">
+  <aside class="fsb" aria-label="Filters">
+    <div class="fs-sec"><div class="fs-h">Category</div>
+      <label class="fck"><input type="checkbox" checked><span>All Products</span></label>
+      <label class="fck"><input type="checkbox"><span>Dumbbells (62)</span></label>
+      <label class="fck"><input type="checkbox"><span>Weight Plates (48)</span></label>
+      <label class="fck"><input type="checkbox"><span>Rigs &amp; Racks (24)</span></label>
+      <label class="fck"><input type="checkbox"><span>Plate Loaded Series (38)</span></label>
+      <label class="fck"><input type="checkbox"><span>Cardio Equipment (30)</span></label>
+    </div>
+    <div class="fs-sec"><div class="fs-h">Price Range</div>
+      <input type="range" class="f-range" min="0" max="50000" value="25000" aria-label="Max price" oninput="document.getElementById('pmx').textContent='₹'+Number(this.value).toLocaleString('en-IN')">
+      <div class="f-pdsp"><span>₹0</span><span id="pmx">₹25,000</span></div>
+    </div>
+    <div class="fs-sec"><div class="fs-h">Series</div>
+      <label class="fck"><input type="checkbox" checked><span>FitBulls</span></label>
+      <label class="fck"><input type="checkbox"><span>Rogue Series</span></label>
+      <label class="fck"><input type="checkbox"><span>Phantom Series</span></label>
+    </div>
+    <div class="fs-sec"><div class="fs-h">Rating</div>
+      <label class="fck"><input type="checkbox"><span>★★★★★ 5 stars</span></label>
+      <label class="fck"><input type="checkbox"><span>★★★★☆ 4+ stars</span></label>
+    </div>
+    <button class="btn-r" style="width:100%;justify-content:center" onclick="st('✅','Filters Applied','Showing 24 results')">Apply Filters</button>
+  </aside>
+  <main class="pmain" aria-label="Products">
+    <div class="tb">
+      <span class="tb-cnt">Showing <strong style="color:var(--white)">6</strong> of 500+ products</span>
+      <div class="tb-r">
+        <button class="vb act" title="Grid" aria-label="Grid view">⊞</button>
+        <button class="vb" title="List" aria-label="List view">☰</button>
+        <select class="ss" aria-label="Sort"><option>Featured</option><option>Price: Low to High</option><option>Price: High to Low</option><option>Best Rated</option><option>Newest</option></select>
+      </div>
+    </div>
+    <div class="pg3">
+      <div class="pc" onclick="gpd(1)" tabindex="0"><div class="pi"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80&fit=crop&sat=-100&con=30" alt="FitBulls Bouncer Dumbbell" loading="lazy"><div class="pb"><span class="pbg pbg-h">🔥 Bestseller</span></div><div class="pa"><button class="pa-btn" onclick="event.stopPropagation();ac('FitBulls Bouncer Dumbbell')">+ Add to Cart</button><button class="pa-w" onclick="event.stopPropagation();wl('FitBulls Bouncer Dumbbell')">♥ Wishlist</button></div></div><div class="pinfo"><div class="pname">FitBulls Bouncer Dumbbell</div><div class="pstars"><span class="st">★★★★★</span><span class="sc">(847)</span></div><div class="ppr"><span class="pcur">₹1,499</span></div></div></div>
+      <div class="pc" onclick="gpd(2)" tabindex="0"><div class="pi"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=80&fit=crop&sat=-100&con=30" alt="7 Hole Weight Lifting Plate" loading="lazy"><div class="pb"><span class="pbg pbg-n">✨ New</span></div><div class="pa"><button class="pa-btn" onclick="event.stopPropagation();ac('7 Hole Weight Lifting Plate')">+ Add to Cart</button><button class="pa-w" onclick="event.stopPropagation();wl('7 Hole Weight Lifting Plate')">♥ Wishlist</button></div></div><div class="pinfo"><div class="pname">7 Hole Weight Lifting Plate</div><div class="pstars"><span class="st">★★★★★</span><span class="sc">(1,204)</span></div><div class="ppr"><span class="pcur">₹85/kg</span></div></div></div>
+      <div class="pc" onclick="gpd(3)" tabindex="0"><div class="pi"><img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=400&q=80&fit=crop&sat=-100&con=30" alt="Rogue Series Power Rack" loading="lazy"><div class="pb"><span class="pbg pbg-h">🔥 Bestseller</span></div><div class="pa"><button class="pa-btn" onclick="event.stopPropagation();ac('Rogue Series Power Rack')">+ Add to Cart</button><button class="pa-w" onclick="event.stopPropagation();wl('Rogue Series Power Rack')">♥</button></div></div><div class="pinfo"><div class="pname">Rogue Series Power Rack</div><div class="pstars"><span class="st">★★★★★</span><span class="sc">(563)</span></div><div class="ppr"><span class="pcur">₹38,500</span></div></div></div>
+      <div class="pc" onclick="gpd(4)" tabindex="0"><div class="pi"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&q=80&fit=crop&sat=-100&con=30" alt="Hexagon Rubber Dumbbell" loading="lazy"><div class="pb"><span class="pbg pbg-s">Sale</span></div><div class="pa"><button class="pa-btn" onclick="event.stopPropagation();ac('Hexagon Rubber Dumbbell')">+ Add to Cart</button><button class="pa-w" onclick="event.stopPropagation();wl('Hexagon Rubber Dumbbell')">♥</button></div></div><div class="pinfo"><div class="pname">Hexagon Rubber Dumbbell</div><div class="pstars"><span class="st">★★★★☆</span><span class="sc">(329)</span></div><div class="ppr"><span class="pcur">₹110/kg</span></div></div></div>
+      <div class="pc" onclick="gpd(5)" tabindex="0"><div class="pi"><img src="https://images.unsplash.com/photo-1532029837206-abbe2b7620e3?w=400&q=80&fit=crop&sat=-100&con=30" alt="Flat Incline Bench" loading="lazy"><div class="pb"><span class="pbg pbg-n">✨ New</span></div><div class="pa"><button class="pa-btn" onclick="event.stopPropagation();ac('Flat/Incline Bench')">+ Add to Cart</button><button class="pa-w" onclick="event.stopPropagation();wl('Flat/Incline Bench')">♥</button></div></div><div class="pinfo"><div class="pname">Flat / Incline Bench</div><div class="pstars"><span class="st">★★★★★</span><span class="sc">(411)</span></div><div class="ppr"><span class="pcur">₹7,800</span></div></div></div>
+      <div class="pc" onclick="gpd(6)" tabindex="0"><div class="pi"><img src="https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=400&q=80&fit=crop&sat=-100&con=30" alt="Commercial Spin Bike" loading="lazy"><div class="pb"><span class="pbg pbg-s">Sale</span></div><div class="pa"><button class="pa-btn" onclick="event.stopPropagation();ac('Commercial Spin Bike')">+ Add to Cart</button><button class="pa-w" onclick="event.stopPropagation();wl('Commercial Spin Bike')">♥</button></div></div><div class="pinfo"><div class="pname">Commercial Spin Bike</div><div class="pstars"><span class="st">★★★★☆</span><span class="sc">(726)</span></div><div class="ppr"><span class="pcur">₹24,900</span></div></div></div>
+    </div>
+  </main>
+</div>
+</div>
+
+<!-- ═══ PRODUCT DETAIL ═══ -->
+<div id="pg-product-detail" class="pg">
+<div style="padding-top:74px;background:var(--dark2)">
+<div class="pd-w">
+  <button class="back-b" onclick="gp('products')">← Back to Shop</button>
+  <div class="pd-g">
+    <div class="pd-gal">
+      <div class="pd-mi"><img id="pdmi" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700&q=80&fit=crop&sat=-100&con=30" alt="Product image"></div>
+      <div class="pd-ths" id="pdThumbs">
+        <div class="pd-th act" onclick="pdt(0,this)" tabindex="0"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=200&q=80&fit=crop&sat=-100&con=30" alt="View 1"></div>
+        <div class="pd-th" onclick="pdt(1,this)" tabindex="0"><img src="https://images.unsplash.com/photo-1581009137042-c552e485697a?w=200&q=80&fit=crop&sat=-100&con=30" alt="View 2"></div>
+        <div class="pd-th" onclick="pdt(2,this)" tabindex="0"><img src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=200&q=80&fit=crop&sat=-100&con=30" alt="View 3"></div>
+        <div class="pd-th" onclick="pdt(3,this)" tabindex="0"><img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=200&q=80&fit=crop&sat=-100&con=30" alt="View 4"></div>
+      </div>
+    </div>
+    <div>
+      <div class="pd-cat" id="pdCat">Dumbbells</div>
+      <h1 class="pd-nm" id="pdName">FitBulls Bouncer Dumbbell</h1>
+      <div class="pd-rat"><span class="pd-sts">★★★★★</span><span class="pd-rc" id="pdRevCount">4.9 (847 reviews)</span></div>
+      <div class="pd-prc" id="pdPrice">₹1,499</div>
+      <div class="pd-stk"><span class="stk-p" aria-hidden="true"></span>In Stock — Ships in 2–4 business days</div>
+      <div class="fsbar"><div class="fsbar-l">Bulk &amp; wholesale pricing <strong>available</strong> for 5+ units!</div><div class="fsbar-t"><div class="fsbar-f" style="width:83%" role="progressbar" aria-valuenow="83" aria-valuemax="100"></div></div></div>
+      <div class="pd-wl">Select Weight / Spec</div>
+      <div class="pd-wo" id="pdWeights">
+        <button class="wb" onclick="sw2(this)">5 kg</button>
+        <button class="wb act" onclick="sw2(this)">10 kg</button>
+        <button class="wb" onclick="sw2(this)">15 kg</button>
+      </div>
+      <div class="pd-ctas">
+        <button class="btn-r" id="pdAddBtn" onclick="ac('FitBulls Bouncer Dumbbell')">+ Add to Cart</button>
+        <button class="btn-b">Buy Now</button>
+      </div>
+      <nav class="pd-tabs-n" role="tablist">
+        <button class="pt act" onclick="pttab(this,'pt-ov')">Overview</button>
+        <button class="pt" onclick="pttab(this,'pt-sp')">Specs</button>
+        <button class="pt" onclick="pttab(this,'pt-rv')">Reviews</button>
+        <button class="pt" onclick="pttab(this,'pt-sh')">Shipping</button>
+      </nav>
+      <div id="pt-ov" class="ptc act">A pair of unisex vinyl dumbbells ideal for women and beginners. Superior quality cast iron topped with a smooth vinyl coating provides an anti-slip grip and prevents damage to the floor. Ergonomic and compact design makes it a great product for home workout — easy to carry and clean, can be used while travelling.</div>
+      <div id="pt-sp" class="ptc"><table class="spec-t" id="pdSpecsTable"><tr><td>Material</td><td>Cast Iron + Vinyl Coating</td></tr><tr><td>Available Weights</td><td>1kg – 25kg pairs</td></tr><tr><td>Grip</td><td>Anti-slip, ergonomic</td></tr><tr><td>Finish</td><td>Smooth vinyl coating</td></tr><tr><td>Use</td><td>Home &amp; Commercial Gym</td></tr><tr><td>Max User Weight</td><td>180 kg (machine-rated)</td></tr></table></div>
+      <div id="pt-rv" class="ptc"><p style="margin-bottom:1rem"><span style="font-family:var(--fh);font-size:2.25rem;font-weight:900">4.9</span> <span style="color:var(--gold)">★★★★★</span> <span style="color:var(--muted);font-size:.82rem">(847 reviews)</span></p><p style="margin-bottom:.75rem;font-size:.875rem;color:rgba(255,255,255,.75)">"Excellent build quality, no rolling on the floor and the vinyl coating holds up well." — Verified Buyer ★★★★★</p><p style="font-size:.875rem;color:rgba(255,255,255,.75)">"Ordered a bulk set for our gym. Premier Rubbers delivered on time and the finish is consistent across the whole set." — Gym Owner, Meerut ★★★★★</p></div>
+      <div id="pt-sh" class="ptc"><p style="margin-bottom:.75rem">🚚 <strong>Pan-India delivery</strong> via trusted logistics partners. Dispatch within 2–4 business days from our Meerut facility.</p><p style="margin-bottom:.75rem">📦 <strong>Bulk &amp; wholesale orders</strong> available for gyms, distributors and retailers — contact us for custom quotes.</p><p>🌐 <strong>Export enquiries welcome.</strong> We ship internationally — reach out via the Contact page for export pricing and MOQ.</p></div>
+    </div>
+  </div>
+  <div style="margin-top:4.5rem">
+    <div class="stag">Complete the Setup</div>
+    <h2 class="sh" style="margin-bottom:1.85rem">You May Also Like</h2>
+    <div class="pg3">
+      <div class="pc" onclick="gpd(3)" tabindex="0"><div class="pi"><img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=400&q=80&fit=crop&sat=-100&con=30" alt="Power Rack" loading="lazy"><div class="pa"><button class="pa-btn" onclick="event.stopPropagation();ac('Rogue Series Power Rack')">+ Add to Cart</button></div></div><div class="pinfo"><div class="pname">Rogue Series Power Rack</div><div class="pstars"><span class="st">★★★★★</span></div><div class="ppr"><span class="pcur">₹38,500</span></div></div></div>
+      <div class="pc" onclick="gpd(5)" tabindex="0"><div class="pi"><img src="https://images.unsplash.com/photo-1532029837206-abbe2b7620e3?w=400&q=80&fit=crop&sat=-100&con=30" alt="Bench" loading="lazy"><div class="pa"><button class="pa-btn" onclick="event.stopPropagation();ac('Flat/Incline Bench')">+ Add to Cart</button></div></div><div class="pinfo"><div class="pname">Flat/Incline Bench</div><div class="pstars"><span class="st">★★★★★</span></div><div class="ppr"><span class="pcur">₹7,800</span></div></div></div>
+      <div class="pc" onclick="gpd(2)" tabindex="0"><div class="pi"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&q=80&fit=crop&sat=-100&con=30" alt="Weight Plate" loading="lazy"><div class="pa"><button class="pa-btn" onclick="event.stopPropagation();ac('7 Hole Weight Lifting Plate')">+ Add to Cart</button></div></div><div class="pinfo"><div class="pname">7 Hole Weight Plate</div><div class="pstars"><span class="st">★★★★★</span></div><div class="ppr"><span class="pcur">₹85/kg</span></div></div></div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="smcta sh" aria-label="Add to cart"><span class="sm-prc" id="pdStickyPrice">₹1,499</span><button class="btn-r" style="flex:1;justify-content:center" id="pdStickyBtn" onclick="ac('FitBulls Bouncer Dumbbell')">+ Add to Cart</button></div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<div id="pg-about" class="pg">
+<div class="ab-hero"><div class="ab-hc"><div class="stag">Our Story</div><h1>Born From<br>The Gym.<br>Built for <em>Warriors</em>.</h1></div></div>
+<div class="sbar" role="list">
+  <div class="sb" role="listitem"><span class="sb-n">1975</span><span class="sb-l">Established Since</span></div>
+  <div class="sb" role="listitem"><span class="sb-n counter" data-t="500">0</span><span class="sb-l">Products & SKUs</span></div>
+  <div class="sb" role="listitem"><span class="sb-n">4</span><span class="sb-l">Manufacturing Units</span></div>
+  <div class="sb" role="listitem"><span class="sb-n">PAN India</span><span class="sb-l">Export & Supply</span></div>
+</div>
+<div class="ab-story">
+  <div>
+    <div class="stag">The Mission</div>
+    <h2 class="sh">India's Premier<br><span class="hl">Gym Equipment Manufacturer</span></h2>
+    <p style="color:var(--muted);line-height:1.82;margin-bottom:.9rem">Established as a Partnership firm in 1975, <strong style="color:var(--white)">Premier Rubbers</strong> is a leading Manufacturer, Wholesaler, Exporter, Supplier and Importer of a wide range of gym machines and equipment — operating under the <strong style="color:var(--red)">FitBulls</strong> brand.</p>
+    <p style="color:var(--muted);line-height:1.82;margin-bottom:.9rem">We are a self-reliant company — from raw material (casting used in plates and dumbbells) to the finished product, everything is manufactured in-house across our four production units. Automated machinery for rubber processing, kneaders, mixers, cutting, welding and moulding ensures consistent, premium quality every time.</p>
+    <p style="color:var(--muted);line-height:1.82;margin-bottom:1.85rem">Under the headship of <strong style="color:var(--white)">Mr. Samyak Jain</strong>, we have secured a respectable position in the fitness equipment domain — supplying gyms, athletes, wholesalers and exporters across the nation and beyond.</p>
+    <button class="btn-r" onclick="gp('products')">Shop the Collection →</button>
+  </div>
+  <div style="position:relative">
+    <div class="ab-iw"><img src="https://images.unsplash.com/photo-1706029831385-1c89922848eb?w=700&q=80&fit=crop&crop=center" alt="FitBulls premium equipment by Premier Rubbers"><div class="ab-ia" aria-hidden="true"></div><div class="ab-itg" aria-hidden="true">Est. 1975</div></div>
+  </div>
+</div>
+<div class="tl-sec">
+  <div class="stag">Our Journey</div>
+  <h2 class="sh">Milestones</h2>
+  <div class="tl-list">
+    <div class="tl-it"><div class="tl-yr">1975</div><div class="tl-ct"><h3>Founded in Meerut</h3><p>Premier Rubbers established as a Partnership firm in Meerut, Uttar Pradesh — the heart of India's sports goods manufacturing hub. Started with rubber gym equipment.</p></div></div>
+    <div class="tl-it"><div class="tl-yr">1990s</div><div class="tl-ct"><h3>Scaling Production</h3><p>Expanded to multiple manufacturing units with automated machinery — rubber processing kneaders, mixers, cutting, welding and moulding machinery installed for consistent quality.</p></div></div>
+    <div class="tl-it"><div class="tl-yr">2000s</div><div class="tl-ct"><h3>Export & Wholesale Growth</h3><p>Became a recognized Wholesaler, Exporter and Supplier of gym equipment across India and internationally. GST registered: 09AABFP0071D1ZP.</p></div></div>
+    <div class="tl-it"><div class="tl-yr">2010s</div><div class="tl-ct"><h3>FitBulls Brand Launch</h3><p>Launched the FitBulls brand — covering Bouncer Dumbbells, Hex Rubber Dumbbells, Bumper Plates, Captain America Plates and the full Phantom / TE / FLD commercial machine series.</p></div></div>
+    <div class="tl-it"><div class="tl-yr">Today</div><div class="tl-ct"><h3>4 Units, 500+ Products, Pan-India</h3><p>Four manufacturing units, 500+ SKUs, and a growing network of gym owners, distributors and exporters across India. Led by Mr. Samyak Jain, Premier Rubbers continues to set the benchmark for made-in-India gym equipment.</p></div></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ CONTACT ═══ -->
+<div id="pg-contact" class="pg">
+<div class="ct-hero"><div class="ct-hi"><div class="stag">Get in Touch</div><h1 class="sh" style="font-size:clamp(2.4rem,5vw,4.5rem)">Let's Talk</h1><p style="color:var(--muted);font-size:.95rem;margin-top:.4rem;max-width:440px">Whether it's a product enquiry, wholesale order or export requirement — our team responds promptly.</p></div></div>
+<div class="ct-lay">
+  <div>
+    <div class="ct-di"><div class="ct-ic" aria-hidden="true">📞</div><div><div class="cdl">Phone</div><div class="cdv">08048958125<br><span style="font-size:.78rem;color:var(--muted)">75% Response Rate · Mon–Sat</span></div></div></div>
+    <div class="ct-di"><div class="ct-ic" aria-hidden="true">🌐</div><div><div class="cdl">Website</div><div class="cdv"><a href="https://www.fitbulls.co.in" target="_blank" style="color:var(--red)">www.fitbulls.co.in</a></div></div></div>
+    <div class="ct-di"><div class="ct-ic" aria-hidden="true">📍</div><div><div class="cdl">Factory Address</div><div class="cdv">C-4-5, Premier Rubber, Delhi Road,<br>Sports Goods Complex,<br>Meerut – 250002, Uttar Pradesh, India</div></div></div>
+    <div class="ct-di"><div class="ct-ic" aria-hidden="true">🧾</div><div><div class="cdl">GST Number</div><div class="cdv">09AABFP0071D1ZP</div></div></div>
+    <div class="ct-di"><div class="ct-ic" aria-hidden="true">👤</div><div><div class="cdl">Owner</div><div class="cdv">Mr. Samyak Jain<br><span style="font-size:.78rem;color:var(--muted)">Partner, Premier Rubbers</span></div></div></div>
+    <div class="ct-map" role="img" aria-label="Meerut location map">
+      <span style="font-size:2.25rem" aria-hidden="true">🗺️</span>
+      <span>Meerut, Uttar Pradesh — Sports Goods Complex</span>
+    </div>
+  </div>
+  <form class="ct-form" onsubmit="hct(event)" novalidate>
+    <div class="fr"><div class="fg"><label class="fl" for="cn">First Name</label><input class="fi" id="cn" type="text" placeholder="Marcus" required></div><div class="fg"><label class="fl" for="cln">Last Name</label><input class="fi" id="cln" type="text" placeholder="Johnson" required></div></div>
+    <div class="fg"><label class="fl" for="ce">Email Address</label><input class="fi" id="ce" type="email" placeholder="marcus@email.com" required></div>
+    <div class="fg"><label class="fl" for="cs">Subject</label><select class="fi" id="cs"><option>Order Inquiry</option><option>Product Question</option><option>Warranty Claim</option><option>Wholesale / B2B</option><option>Other</option></select></div>
+    <div class="fg"><label class="fl" for="cm">Message</label><textarea class="fta" id="cm" placeholder="How can we help?" required></textarea></div>
+    <button class="btn-r" type="submit" style="width:100%;justify-content:center">Send Message →</button>
+  </form>
+</div>
+<div class="faq-w">
+  <div class="stag">FAQ</div>
+  <h2 class="sh" style="margin-bottom:2.25rem">Quick Answers</h2>
+  <div class="faq-it"><button class="faq-q" onclick="tfaq(this)" aria-expanded="false">Do you supply to gyms and distributors? <span class="faq-ar" aria-hidden="true">↓</span></button><div class="faq-a">Yes! We are a leading Manufacturer, Wholesaler and Supplier. We supply to gym owners, distributors, exporters and retailers across India with competitive wholesale pricing.</div></div>
+  <div class="faq-it"><button class="faq-q" onclick="tfaq(this)" aria-expanded="false">Do you export gym equipment? <span class="faq-ar" aria-hidden="true">↓</span></button><div class="faq-a">Yes, Premier Rubbers is an active Exporter of FitBulls gym equipment. We supply to international clients across multiple countries. Contact us for export pricing and MOQ details.</div></div>
+  <div class="faq-it"><button class="faq-q" onclick="tfaq(this)" aria-expanded="false">What product series do you manufacture? <span class="faq-ar" aria-hidden="true">↓</span></button><div class="faq-a">We manufacture Phantom Series, TE Series, FLD Series, Rogue Series, Plate Loaded Series, Gym Dumbbells (Bouncer, Hex, Vinyl, Chrome, Arc, Y-Cut, Spiral), Weight Lifting Plates, Commercial Treadmills, Spin Bikes, Elliptical Trainers, Weight Lifting Rods, Rigs and Racks.</div></div>
+  <div class="faq-it"><button class="faq-q" onclick="tfaq(this)" aria-expanded="false">What is the maximum user weight for your equipment? <span class="faq-ar" aria-hidden="true">↓</span></button><div class="faq-a">Our commercial gym machines support a maximum user weight of 180 kg. All equipment is built to commercial-grade standards suitable for heavy daily use in professional gyms.</div></div>
+  <div class="faq-it"><button class="faq-q" onclick="tfaq(this)" aria-expanded="false">Where is Premier Rubbers located? <span class="faq-ar" aria-hidden="true">↓</span></button><div class="faq-a">We are located at C-4-5, Premier Rubber, Delhi Road, Sports Goods Complex, Meerut – 250002, Uttar Pradesh, India. Call us at 08048958125 or visit fitbulls.co.in for more information.</div></div>
+</div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+<div class="ft-g">
+  <div>
+    <div class="ft-logo" style="display:flex;align-items:center;gap:.75rem;margin-bottom:1rem">
+      <img src="data:image/webp;base64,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" alt="FitBulls by Premier Rubbers" style="width:48px;height:48px;object-fit:contain;flex-shrink:0">
+      <span style="font-family:var(--fh);font-size:1.5rem;font-weight:900;letter-spacing:.5px;color:var(--white)">FIT<span style="color:var(--red)">BULLS</span></span>
+    </div>
+    <p class="ft-bp">Manufacturer, Wholesaler & Exporter of premium gym equipment. C-4-5, Delhi Road, Sports Goods Complex, Meerut – 250002, UP, India.</p>
+    <p style="font-size:.78rem;color:var(--muted);margin-bottom:1rem">📞 08048958125 &nbsp;|&nbsp; GST: 09AABFP0071D1ZP</p>
+    <div class="ft-soc">
+      <a href="https://www.fitbulls.co.in" target="_blank" class="fsc" aria-label="Website" title="fitbulls.co.in">🌐</a>
+      <a href="#" class="fsc" aria-label="Instagram">📷</a>
+      <a href="#" class="fsc" aria-label="YouTube">▶️</a>
+      <a href="#" class="fsc" aria-label="Facebook">👤</a>
+    </div>
+  </div>
+  <div><div class="ft-ht">Products</div><ul class="ft-ls">
+    <li><a href="#" onclick="gp('products')">Dumbbells</a></li>
+    <li><a href="#" onclick="gp('products')">Weight Plates</a></li>
+    <li><a href="#" onclick="gp('products')">Rigs & Racks</a></li>
+    <li><a href="#" onclick="gp('products')">Plate Loaded Series</a></li>
+    <li><a href="#" onclick="gp('products')">Cardio Equipment</a></li>
+    <li><a href="#" onclick="gp('products')">Weight Lifting Rods</a></li>
+  </ul></div>
+  <div><div class="ft-ht">Series</div><ul class="ft-ls">
+    <li><a href="#" onclick="gp('products')">Phantom Series</a></li>
+    <li><a href="#" onclick="gp('products')">TE Series</a></li>
+    <li><a href="#" onclick="gp('products')">FLD Series</a></li>
+    <li><a href="#" onclick="gp('products')">Rogue Series</a></li>
+    <li><a href="#" onclick="gp('products')">FitBulls Bouncer</a></li>
+    <li><a href="#" onclick="gp('products')">Commercial Treadmill</a></li>
+  </ul></div>
+  <div><div class="ft-ht">Company</div><ul class="ft-ls">
+    <li><a href="#" onclick="gp('about')">About Us</a></li>
+    <li><a href="#" onclick="gp('about')">Our Vision</a></li>
+    <li><a href="#" onclick="gp('contact')">Contact</a></li>
+    <li><a href="https://www.fitbulls.co.in" target="_blank">Official Website</a></li>
+    <li><a href="#" onclick="gp('contact')">Wholesale Enquiry</a></li>
+    <li><a href="#" onclick="gp('contact')">Export Enquiry</a></li>
+  </ul></div>
+</div>
+<div class="ft-bot">
+  <div class="ft-cp">© 2024 FitBulls · Premier Rubbers, Meerut. All rights reserved. &nbsp;|&nbsp; GST: 09AABFP0071D1ZP</div>
+  <div class="pms"><span class="pmb">MANUFACTURER</span><span class="pmb">WHOLESALER</span><span class="pmb">EXPORTER</span><span class="pmb">SINCE 1975</span></div>
+</div>
+</footer>
+<script src="js/script.js"></script>
+</body>
+</html>
